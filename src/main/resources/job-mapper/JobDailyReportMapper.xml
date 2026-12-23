@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.zclabs.panova.jobserver.infrastructure.persistence.mapper.JobDailyReportMapper">
+	
+	<resultMap id="JobDailyReportDO" type="cn.zclabs.panova.jobserver.infrastructure.persistence.dataobject.JobDailyReportDO" >
+		<result column="id" property="id" />
+	    <result column="trigger_day" property="triggerDay" />
+		<result column="running_count" property="runningCount" />
+	    <result column="suc_count" property="sucCount" />
+	    <result column="fail_count" property="failCount" />
+		<result column="update_time" property="updateTime" />
+	</resultMap>
+
+	<sql id="Base_Column_List">
+		t.id,
+		t.trigger_day,
+		t.running_count,
+		t.suc_count,
+		t.fail_count,
+		t.update_time
+	</sql>
+	
+
+	<insert id="insertOrUpdate" parameterType="cn.zclabs.panova.jobserver.infrastructure.persistence.dataobject.JobDailyReportDO" useGeneratedKeys="true" keyProperty="id" keyColumn="id" >
+		INSERT INTO public.xxl_job_log_report (
+			trigger_day,
+			running_count,
+			suc_count,
+			fail_count,
+			update_time
+		) VALUES (
+			 #{triggerDay},
+			 #{runningCount},
+			 #{sucCount},
+			 #{failCount},
+			 #{updateTime}
+		 )
+		ON CONFLICT (trigger_day) DO UPDATE
+			SET running_count = EXCLUDED.running_count,
+			    suc_count = EXCLUDED.suc_count,
+			    fail_count = EXCLUDED.fail_count,
+			    update_time = EXCLUDED.update_time
+	</insert>
+
+	<select id="selectLogReport" resultMap="JobDailyReportDO">
+		SELECT <include refid="Base_Column_List" />
+		FROM public.xxl_job_log_report AS t
+		WHERE t.trigger_day between #{triggerDayFrom} and #{triggerDayTo}
+		ORDER BY t.trigger_day ASC
+	</select>
+
+	<select id="selectLogReportTotal" resultMap="JobDailyReportDO">
+		SELECT
+			COALESCE(SUM(running_count), 0) running_count,
+			COALESCE(SUM(suc_count), 0) suc_count,
+			COALESCE(SUM(fail_count), 0) fail_count
+		FROM public.xxl_job_log_report AS t
+	</select>
+
+    <sql id="Scoped_Counts">
+        COALESCE(SUM(CASE WHEN trigger_code IN (0, 200) AND handle_code = 0 THEN 1 ELSE 0 END), 0) AS running_count,
+        COALESCE(SUM(CASE WHEN handle_code = 200 THEN 1 ELSE 0 END), 0) AS suc_count,
+        COALESCE(SUM(CASE WHEN (trigger_code IN (0, 200) AND handle_code = 0) OR handle_code = 200
+            THEN 0 ELSE 1 END), 0) AS fail_count
+    </sql>
+
+    <select id="selectScopedTotal" resultMap="JobDailyReportDO">
+        SELECT <include refid="Scoped_Counts" />
+        FROM public.xxl_job_log AS t
+    </select>
+
+    <select id="selectScopedReports" resultMap="JobDailyReportDO">
+        SELECT DATE_TRUNC('day', t.trigger_time) AS trigger_day, <include refid="Scoped_Counts" />
+        FROM public.xxl_job_log AS t
+        WHERE t.trigger_time BETWEEN #{from} AND #{to}
+        GROUP BY DATE_TRUNC('day', t.trigger_time)
+        ORDER BY trigger_day
+    </select>
+
+</mapper>

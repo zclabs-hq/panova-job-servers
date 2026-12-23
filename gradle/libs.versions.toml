@@ -1,0 +1,74 @@
+# 依赖版本目录
+#
+# 集中维护本项目全部插件与第三方依赖版本号，由根 build.gradle.kts 通过 libs.xxx 引用
+# 未写 version 的条目由 Spring Boot BOM 约束（build.gradle.kts 已导入），不在这里覆盖 BOM 版本；
+# BOM 未管理的库或因漏洞/兼容性需要显式锁定的库在 [versions] 声明版本号，library 通过 version.ref 引用
+# 分组保持不变，组内条目按键名字母顺序排列，条目的说明注释跟随条目移动
+
+[versions]
+# 构建环境与 Gradle 插件
+ben-manes-versions = "0.67.0"
+checkstyle = "14.5.0"
+java = "25"
+spotless = "8.12.0"
+spring-boot = "4.2.0"
+spring-dependency-management = "1.1.7"
+
+# 第三方库（BOM 未管理）
+archunit = "1.5.1"
+# 覆盖 Spring Boot 4.2.0 BOM 的 1.22.1，修复 CVE-2026-119078
+commons-codec = "1.23.0"
+guava = "33.8.0-jre"
+# 测试用 H2（显式固定版本，不依赖 BOM 隐式解析）
+h2 = "2.5.252"
+lombok-mapstruct-binding = "0.2.0"
+mapstruct = "1.6.3"
+mybatis-plus = "3.5.18.1"
+# 上游 GPL-3.0 调度核心库，仅限独立调度服务端使用，禁止进入 panova-boot 主仓
+xxl-job = "3.5.0"
+
+[libraries]
+# ---------- Spring Boot BOM 管理（不写版本） ----------
+# Spring Boot Starter
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+spring-boot-starter-restclient = { module = "org.springframework.boot:spring-boot-starter-restclient" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+
+# 数据库
+flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+postgresql = { module = "org.postgresql:postgresql" }
+
+# 工具库
+commons-lang3 = { module = "org.apache.commons:commons-lang3" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+lombok = { module = "org.projectlombok:lombok" }
+
+# ---------- 显式版本 ----------
+# MyBatis-Plus
+mybatis-plus-jsqlparser = { module = "com.baomidou:mybatis-plus-jsqlparser", version.ref = "mybatis-plus" }
+mybatis-plus-spring-boot4-starter = { module = "com.baomidou:mybatis-plus-spring-boot4-starter", version.ref = "mybatis-plus" }
+
+# MapStruct 对象映射
+lombok-mapstruct-binding = { module = "org.projectlombok:lombok-mapstruct-binding", version.ref = "lombok-mapstruct-binding" }
+mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
+
+# XXL-JOB 核心库
+xxl-job-core = { module = "com.xuxueli:xxl-job-core", version.ref = "xxl-job" }
+
+# 工具库
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+
+# 测试
+archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+
+[plugins]
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+versions = { id = "io.github.ben-manes.versions", version.ref = "ben-manes-versions" }

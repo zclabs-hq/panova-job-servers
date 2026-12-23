@@ -1,0 +1,24 @@
+server:
+    # 调度中心 HTTP 监听端口
+    port: ${SERVER_PORT:8090}
+    # 停机时先处理完正在执行的请求，再关闭服务
+    shutdown: graceful
+
+spring:
+    application:
+        # 应用名称
+        name: panova-job-server
+    profiles:
+        # 未指定 profile 时使用本地环境配置
+        default: local
+    config:
+        # 按功能拆分的公共配置；各环境的差异写在 application-{profile}.yaml
+        import:
+            - classpath:config/persistence.yaml
+            - classpath:config/scheduler.yaml
+            - classpath:config/web.yaml
+
+panova:
+    log:
+        # 调度中心运行日志目录；相对路径以进程工作目录为基准
+        path: ${PANOVA_LOG_PATH:./panova-job-data/logs}

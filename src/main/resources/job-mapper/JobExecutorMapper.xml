@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.zclabs.panova.jobserver.infrastructure.persistence.mapper.JobExecutorMapper">
+	
+	<resultMap id="JobExecutorDO" type="cn.zclabs.panova.jobserver.infrastructure.persistence.dataobject.JobExecutorDO" >
+		<result column="id" property="id" />
+	    <result column="app_name" property="appName" />
+	    <result column="name" property="name" />
+		<result column="address_type" property="addressType" />
+		<result column="address_list" property="addressList" />
+		<result column="access_token" property="accessToken" />
+		<result column="update_time" property="updateTime" />
+		<result column="version" property="version" />
+	</resultMap>
+
+	<sql id="Base_Column_List">
+		t.id,
+		t.app_name,
+		t.name,
+		t.address_type,
+		t.address_list,
+		t.access_token,
+		t.update_time,
+		t.version
+	</sql>
+
+
+    <select id="selectByIds" resultMap="JobExecutorDO">
+        SELECT <include refid="Base_Column_List" />
+        FROM public.xxl_job_group AS t
+        <if test="groupIds != null">
+            <choose>
+                <when test="groupIds.isEmpty()">WHERE 1 = 0</when>
+                <otherwise>
+                    WHERE t.id IN
+                    <foreach collection="groupIds" item="id" open="(" separator="," close=")">
+                        #{id}
+                    </foreach>
+                </otherwise>
+            </choose>
+        </if>
+        ORDER BY t.app_name, t.name, t.id ASC
+    </select>
+
+	<select id="selectByAddressType" parameterType="java.lang.Integer" resultMap="JobExecutorDO">
+		SELECT <include refid="Base_Column_List" />
+		FROM public.xxl_job_group AS t
+		WHERE t.address_type = #{addressType}
+		ORDER BY t.app_name, t.name, t.id ASC
+	</select>
+
+	<insert id="insert" parameterType="cn.zclabs.panova.jobserver.infrastructure.persistence.dataobject.JobExecutorDO" useGeneratedKeys="true" keyProperty="id" keyColumn="id" >
+		INSERT INTO public.xxl_job_group ( app_name, name, address_type, address_list, access_token, update_time)
+		values ( #{appName}, #{name}, #{addressType}, #{addressList}, #{accessToken}, #{updateTime} );
+	</insert>
+
+	<update id="update" parameterType="cn.zclabs.panova.jobserver.infrastructure.persistence.dataobject.JobExecutorDO" >
+		UPDATE public.xxl_job_group
+		SET name = #{name},
+			address_type = #{addressType},
+			address_list = #{addressList},
+			access_token = #{accessToken},
+			update_time = #{updateTime},
+			version = version + 1
+        WHERE id = #{id}
+          AND version = #{version}
+	</update>
+
+    <update id="updateBlankAccessToken">
+        UPDATE public.xxl_job_group
+        SET access_token = #{accessToken}
+        <!-- 保留 null 和空串判断，避开 MyBatis-Plus 3.5.18 的 OR 条件检查空指针 -->
+        WHERE COALESCE(access_token, '') = ''
+    </update>
+
+    <update id="updateAutomaticAddress">
+        UPDATE public.xxl_job_group
+        SET address_list = #{addressList}, update_time = #{updateTime}
+        WHERE id = #{id} AND address_type = 0 AND app_name = #{appName}
+          AND address_list IS DISTINCT FROM #{addressList}
+    </update>
+
+	<delete id="deleteById">
+		DELETE FROM public.xxl_job_group
+        WHERE id = #{id}
+          AND version = #{version}
+	</delete>
+
+	<select id="selectById" parameterType="java.lang.Integer" resultMap="JobExecutorDO">
+		SELECT <include refid="Base_Column_List" />
+		FROM public.xxl_job_group AS t
+		WHERE t.id = #{id}
+	</select>
+
+	<select id="selectByAppName" parameterType="java.lang.String" resultMap="JobExecutorDO">
+		SELECT <include refid="Base_Column_List" />
+		FROM public.xxl_job_group AS t
+		WHERE t.app_name = #{appName}
+	</select>
+
+	<select id="selectPage" parameterType="java.util.HashMap" resultMap="JobExecutorDO">
+		SELECT <include refid="Base_Column_List" />
+		FROM public.xxl_job_group AS t
+		<trim prefix="WHERE" prefixOverrides="AND | OR" >
+			<if test="appName != null and appName != ''">
+				AND t.app_name like CONCAT(CONCAT('%', #{appName}), '%')
+			</if>
+			<if test="name != null and name != ''">
+				AND t.name like CONCAT(CONCAT('%', #{name}), '%')
+			</if>
+		</trim>
+		ORDER BY t.app_name, t.name, t.id ASC
+	</select>
+
+	<select id="selectPageCount" parameterType="java.util.HashMap" resultType="int">
+		SELECT count(1)
+		FROM public.xxl_job_group AS t
+		<trim prefix="WHERE" prefixOverrides="AND | OR" >
+			<if test="appName != null and appName != ''">
+				AND t.app_name like CONCAT(CONCAT('%', #{appName}), '%')
+			</if>
+			<if test="name != null and name != ''">
+				AND t.name like CONCAT(CONCAT('%', #{name}), '%')
+			</if>
+		</trim>
+	</select>
+
+</mapper>

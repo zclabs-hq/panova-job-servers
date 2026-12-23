@@ -1,0 +1,45 @@
+# 生产环境
+# 连接参数和密钥可以用系统环境变量提供，也可以写在 .env/.env.prod，两种方式效果相同
+
+spring:
+    config:
+        import:
+            # 从进程工作目录读取生产环境变量文件，文件不存在时跳过
+            - optional:file:.env/.env.prod[.properties]
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        # 生产环境数据库主机、库名、账号和密码没有默认值，未提供时启动失败
+        url: jdbc:postgresql://${PANOVA_JOB_DB_HOST}:${PANOVA_JOB_DB_PORT:5432}/${PANOVA_JOB_DB_NAME}
+        username: ${PANOVA_JOB_DB_USERNAME}
+        password: ${PANOVA_JOB_DB_PASSWORD}
+        hikari:
+            # 最少空闲连接数
+            minimum-idle: 10
+            # 最大连接数
+            maximum-pool-size: 30
+            # 空闲连接超过这个时间后回收，单位为毫秒，即 10 分钟
+            idle-timeout: 600000
+            # 连接的最长存活时间，单位为毫秒，即 30 分钟
+            max-lifetime: 1800000
+            # 获取连接的超时时间，单位为毫秒，即 5 秒
+            connection-timeout: 5000
+            # 连接池名称，便于在日志和监控中识别
+            pool-name: PanovaJobHikariPool
+
+server:
+    request:
+        header:
+            forwarded:
+                # 转发头由 Web 容器按受信代理范围处理，业务代码只读取处理后的 remoteAddr
+                strategy: web-server
+
+# 生产环境只开放健康探针，监控指标由受控的内网监控系统单独接入
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health
+    endpoint:
+        health:
+            # 健康端点对所有调用方隐藏检查明细
+            show-details: never

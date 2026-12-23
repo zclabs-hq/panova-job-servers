@@ -1,0 +1,24 @@
+# 独立调度中心运行参数与告警桥接配置，均可用环境变量覆盖
+panova:
+    job:
+        # 与主应用 panova-boot（job-bridge 插件）共享的内网调用密钥，经 X-Panova-Job-Internal-Token 校验
+        internal-token: ${PANOVA_JOB_INTERNAL_TOKEN:}
+        scheduler:
+            # 与执行器或 OpenAPI 调用方协商的通信令牌，经 XXL-JOB-ACCESS-TOKEN 校验
+            # 启动时写入尚未设置令牌的默认执行器分组，不覆盖已有值
+            access-token: ${PANOVA_JOB_ACCESS_TOKEN:}
+            # 调度端向执行器派发、查日志和终止任务的 HTTP 超时时间，单位为秒
+            timeout: ${PANOVA_XXL_JOB_TIMEOUT:3}
+            # 快触发派发线程池最大线程数
+            trigger-pool-fast-max: ${PANOVA_XXL_JOB_TRIGGER_POOL_FAST_MAX:300}
+            # 慢触发派发线程池最大线程数
+            trigger-pool-slow-max: ${PANOVA_XXL_JOB_TRIGGER_POOL_SLOW_MAX:200}
+            # 每轮扫描后批量推进并回写调度状态的任务数量上限
+            schedule-batch-size: ${PANOVA_XXL_JOB_SCHEDULE_BATCH_SIZE:100}
+            # 调度库中执行记录的保留天数，与执行器本地日志文件分开设置
+            log-retention-days: ${PANOVA_XXL_JOB_SCHEDULER_LOG_RETENTION_DAYS:30}
+        bridge:
+            # 任务执行失败时回调主应用 panova-boot（job-bridge）的内网告警地址
+            alarm-url: ${PANOVA_JOB_BRIDGE_ALARM_URL:http://localhost:8080/internal/job-bridge/alarm}
+            # 调用主应用告警回调的 HTTP 超时时间，单位为秒
+            timeout-seconds: ${PANOVA_JOB_BRIDGE_TIMEOUT_SECONDS:5}

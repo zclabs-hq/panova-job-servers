@@ -1,0 +1,14 @@
+# Web 层：运维探针端点配置
+# 生产环境在 application-prod.yaml 中限制为只开放 health 端点并隐藏明细
+
+# Actuator 运维端点
+management:
+    endpoints:
+        web:
+            exposure:
+                # 通过 HTTP 开放的端点，多个值用逗号分隔
+                include: health, info
+    endpoint:
+        health:
+            # 健康详情的显示范围：never 不显示，when-authorized 只向已授权用户显示，always 始终显示
+            show-details: when-authorized
