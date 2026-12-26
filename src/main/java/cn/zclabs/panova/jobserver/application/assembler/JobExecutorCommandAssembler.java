@@ -33,10 +33,10 @@ public interface JobExecutorCommandAssembler {
      * @since 1.0.0 - 2026-07-05
      */
     @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "appName", source = "appName")
-    @Mapping(target = "name", source = "name")
-    @Mapping(target = "addressType", source = "addressType")
-    @Mapping(target = "addressList", source = "addressList")
-    @Mapping(target = "accessToken", source = "accessToken")
+    @Mapping(target = "appName")
+    @Mapping(target = "name")
+    @Mapping(target = "addressType")
+    @Mapping(target = "addressList")
+    @Mapping(target = "accessToken")
     JobExecutor toExecutor(JobExecutorSaveDTO input);
 }

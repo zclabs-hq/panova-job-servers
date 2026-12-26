@@ -16,6 +16,8 @@ import com.xxl.job.core.openapi.admin.dto.JobAddRequest;
 import com.xxl.job.core.openapi.admin.dto.JobTriggerRequest;
 import com.xxl.job.core.openapi.admin.dto.JobUpdateRequest;
 import org.mapstruct.BeanMapping;
+import org.mapstruct.Ignored;
+import org.mapstruct.InheritConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -37,24 +39,10 @@ public interface JobTaskCommandAssembler {
      * @author payne.zhuang
      * @since 1.0.0 - 2026-07-19
      */
-    @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "jobGroup", source = "jobGroup")
-    @Mapping(target = "name", source = "name")
-    @Mapping(target = "author", source = "author")
-    @Mapping(target = "alarmEmail", source = "alarmEmail")
-    @Mapping(target = "scheduleType", source = "scheduleType")
-    @Mapping(target = "scheduleConf", source = "scheduleConf")
-    @Mapping(target = "misfireStrategy", source = "misfireStrategy")
-    @Mapping(target = "executorRouteStrategy", source = "executorRouteStrategy")
-    @Mapping(target = "executorHandler", source = "executorHandler")
-    @Mapping(target = "executorParam", source = "executorParam")
-    @Mapping(target = "executorBlockStrategy", source = "executorBlockStrategy")
-    @Mapping(target = "executorTimeout", source = "executorTimeout")
-    @Mapping(target = "executorFailRetryCount", source = "executorFailRetryCount")
-    @Mapping(target = "glueType", source = "glueType")
-    @Mapping(target = "glueSource", source = "glueSource")
-    @Mapping(target = "glueRemark", source = "glueRemark")
-    @Mapping(target = "childJobId", source = "childJobId")
+    @InheritConfiguration(name = "update")
+    @Mapping(target = "glueType")
+    @Mapping(target = "glueSource")
+    @Mapping(target = "glueRemark")
     JobTask toTask(JobTaskSaveDTO input);
 
     /**
@@ -66,20 +54,20 @@ public interface JobTaskCommandAssembler {
      * @since 1.0.0 - 2026-07-19
      */
     @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "jobGroup", source = "jobGroup")
-    @Mapping(target = "name", source = "name")
-    @Mapping(target = "author", source = "author")
-    @Mapping(target = "alarmEmail", source = "alarmEmail")
-    @Mapping(target = "scheduleType", source = "scheduleType")
-    @Mapping(target = "scheduleConf", source = "scheduleConf")
-    @Mapping(target = "misfireStrategy", source = "misfireStrategy")
-    @Mapping(target = "executorRouteStrategy", source = "executorRouteStrategy")
-    @Mapping(target = "executorHandler", source = "executorHandler")
-    @Mapping(target = "executorParam", source = "executorParam")
-    @Mapping(target = "executorBlockStrategy", source = "executorBlockStrategy")
-    @Mapping(target = "executorTimeout", source = "executorTimeout")
-    @Mapping(target = "executorFailRetryCount", source = "executorFailRetryCount")
-    @Mapping(target = "childJobId", source = "childJobId")
+    @Mapping(target = "jobGroup")
+    @Mapping(target = "name")
+    @Mapping(target = "author")
+    @Mapping(target = "alarmEmail")
+    @Mapping(target = "scheduleType")
+    @Mapping(target = "scheduleConf")
+    @Mapping(target = "misfireStrategy")
+    @Mapping(target = "executorRouteStrategy")
+    @Mapping(target = "executorHandler")
+    @Mapping(target = "executorParam")
+    @Mapping(target = "executorBlockStrategy")
+    @Mapping(target = "executorTimeout")
+    @Mapping(target = "executorFailRetryCount")
+    @Mapping(target = "childJobId")
     void update(JobTaskSaveDTO input, @MappingTarget JobTask task);
 
     /**
@@ -90,9 +78,7 @@ public interface JobTaskCommandAssembler {
      * @author payne.zhuang
      * @since 1.0.0 - 2026-07-19
      */
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "childJobId", ignore = true)
-    @Mapping(target = "version", ignore = true)
+    @Ignored(targets = {"id", "childJobId", "version"})
     JobTaskSaveDTO toSaveDTO(JobAddRequest request);
 
     /**
@@ -105,8 +91,7 @@ public interface JobTaskCommandAssembler {
      * @since 1.0.0 - 2026-07-19
      */
     @Mapping(target = "jobGroup", source = "jobGroup")
-    @Mapping(target = "childJobId", ignore = true)
-    @Mapping(target = "version", ignore = true)
+    @Ignored(targets = {"childJobId", "version"})
     JobTaskSaveDTO toSaveDTO(JobUpdateRequest request, Integer jobGroup);
 
     /**

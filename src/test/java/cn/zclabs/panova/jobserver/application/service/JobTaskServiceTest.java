@@ -70,6 +70,23 @@ class JobTaskServiceTest {
     }
 
     @Test
+    void newTaskMapsConfigurationAndCodeWithoutRequestIdentityOrVersion() {
+        JobTaskSaveDTO input = new JobTaskSaveDTO(42, 3, "cleanup", "operator", null,
+            "FIX_RATE", "60", "DO_NOTHING", "FIRST", null, null, "SERIAL_EXECUTION", 0,
+            0, "GLUE_SHELL", "task-source", "initial", "8,9", 7);
+
+        JobTask task = new JobTaskCommandAssemblerImpl().toTask(input);
+
+        assertEquals(0, task.getId());
+        assertNull(task.getVersion());
+        assertEquals(3, task.getJobGroup());
+        assertEquals("8,9", task.getChildJobId());
+        assertEquals("GLUE_SHELL", task.getGlueType());
+        assertEquals("task-source", task.getGlueSource());
+        assertEquals("initial", task.getGlueRemark());
+    }
+
+    @Test
     void runningTaskScheduleChangeRecomputesNextTimeAndKeepsCode() {
         JobTaskRepository tasks = mock(JobTaskRepository.class);
         JobResourceAccessGuard access = mock(JobResourceAccessGuard.class);
@@ -77,6 +94,7 @@ class JobTaskServiceTest {
         JobTask existing = task(7, 3, "CRON", "0 0 1 * * ?", TriggerStatus.RUNNING.getValue(), 0);
         existing.setGlueType("GLUE_SHELL");
         existing.setGlueSource("preserved-source");
+        existing.setGlueRemark("preserved-remark");
         when(access.requireWritableTask(7)).thenReturn(existing);
         when(calculator.next(eq(existing), any(Date.class))).thenReturn(new Date(1_800_000_000_000L));
         when(tasks.updateConfiguration(existing, true)).thenReturn(1);
@@ -93,6 +111,7 @@ class JobTaskServiceTest {
         assertEquals(1_800_000_000_000L, existing.getTriggerNextTime());
         assertEquals("GLUE_SHELL", existing.getGlueType());
         assertEquals("preserved-source", existing.getGlueSource());
+        assertEquals("preserved-remark", existing.getGlueRemark());
         verify(tasks).updateConfiguration(existing, true);
     }
 
