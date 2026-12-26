@@ -4,7 +4,7 @@
   <p>Panova 平台可选的独立分布式任务调度中心服务，基于 Java 25、Spring Boot 4.2 与 XXL-JOB 构建。</p>
   <p><strong>简体中文</strong> | <a href="README.en.md">English</a></p>
   <p>
-    <img src="https://img.shields.io/badge/Version-1.0.0--alpha.1-2563EB?style=flat" alt="Version 1.0.0-alpha.1" />
+    <img src="https://img.shields.io/badge/Version-1.0.0--alpha.2-2563EB?style=flat" alt="Version 1.0.0-alpha.2" />
     <img src="https://img.shields.io/badge/Java-25-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java 25" />
     <img src="https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=flat&logo=springboot&logoColor=white" alt="Spring Boot 4.2" />
     <img src="https://img.shields.io/badge/PostgreSQL-18%2B-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL 18+" />
@@ -20,7 +20,7 @@
 
 `panova-job-server` 是 Panova 平台的可选独立任务调度中心服务，基于 [XXL-JOB](https://github.com/xuxueli/xxl-job)（3.5）构建，负责调度扫描、时间轮触发、分布式调度锁（`xxl_job_lock`）、执行器路由、失败重试、日志清理、执行器 OpenAPI（`/job-admin/api/**`）以及故障告警回调。
 
-当前预览版为 `1.0.0-alpha.1`，对应发布包 `panova-job-server-1.0.0-alpha.1.jar`。生产部署的建库、JAR 与 Docker Compose 启动方式及首次任务验证，见[部署任务调度中心](https://panova.zclabs.dev/docs/deploy/job-server)与[任务调度配置](https://panova.zclabs.dev/docs/config/jobs)。
+当前预览版为 `1.0.0-alpha.2`，对应发布包 `panova-job-server-1.0.0-alpha.2.jar`。生产部署的建库、JAR 与 Docker Compose 启动方式及首次任务验证，见[部署任务调度中心](https://panova.zclabs.dev/docs/deploy/job-server)与[任务调度配置](https://panova.zclabs.dev/docs/config/jobs)。
 
 ## 界面预览
 

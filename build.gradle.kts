@@ -18,7 +18,7 @@ plugins {
 }
 
 group = "cn.zclabs.panova"
-version = "1.0.0-alpha.1"
+version = "1.0.0-alpha.2"
 
 // 依赖更新检查忽略预发布版本，避免建议升级到 alpha/beta/rc 等不稳定版本
 tasks.withType<com.github.benmanes.gradle.versions.updates.DependencyUpdatesTask> {

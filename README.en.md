@@ -4,7 +4,7 @@
   <p>Optional standalone distributed job scheduler for the Panova platform, built with Java 25, Spring Boot 4.2, and XXL-JOB.</p>
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Version-1.0.0--alpha.1-2563EB?style=flat" alt="Version 1.0.0-alpha.1" />
+    <img src="https://img.shields.io/badge/Version-1.0.0--alpha.2-2563EB?style=flat" alt="Version 1.0.0-alpha.2" />
     <img src="https://img.shields.io/badge/Java-25-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java 25" />
     <img src="https://img.shields.io/badge/Spring_Boot-4.2-6DB33F?style=flat&logo=springboot&logoColor=white" alt="Spring Boot 4.2" />
     <img src="https://img.shields.io/badge/PostgreSQL-18%2B-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL 18+" />
@@ -20,7 +20,7 @@
 
 `panova-job-server` is the optional standalone job scheduler service for the Panova platform, built on [XXL-JOB](https://github.com/xuxueli/xxl-job) (3.5). It handles schedule scanning, timing-wheel dispatching, distributed scheduler locks (`xxl_job_lock`), executor routing, failure retries, log cleanup, the executor OpenAPI (`/job-admin/api/**`), and failure alarm callbacks.
 
-The current preview release is `1.0.0-alpha.1` (`panova-job-server-1.0.0-alpha.1.jar`). For production database setup, JAR or Docker Compose deployment, and initial task verification, see the [Job Server Deployment Guide](https://panova.zclabs.dev/docs/deploy/job-server) and [Job Configuration](https://panova.zclabs.dev/docs/config/jobs).
+The current preview release is `1.0.0-alpha.2` (`panova-job-server-1.0.0-alpha.2.jar`). For production database setup, JAR or Docker Compose deployment, and initial task verification, see the [Job Server Deployment Guide](https://panova.zclabs.dev/docs/deploy/job-server) and [Job Configuration](https://panova.zclabs.dev/docs/config/jobs).
 
 ## Screenshots
 
